@@ -43,6 +43,14 @@ For a React web project, first check whether the interface can reuse or extend a
 - Wire every visible control to real behavior. Do not ship decorative controls that appear functional but do nothing.
 - Avoid speculative abstractions, unnecessary dependencies, and generic dashboard filler.
 
+### Required dropdown trigger treatment
+
+- Every closed select/dropdown trigger must have deliberate icon alignment. Do not ship the browser-default chevron squeezed against the border or an icon with insufficient trailing inset.
+- Prefer the existing accessible Select component and its icon slot. For a native single-select, retain the semantic `select` element, use `appearance: none`, and supply exactly one decorative chevron (a shared SVG background or an absolutely positioned, aria-hidden, pointer-events-none icon). Never replace a native select with an inaccessible div just to change its arrow.
+- Use the project's spacing tokens: normally a 16px icon, 12–16px inset from the inline end, vertically centered, and at least 40px total inline-end padding so the label cannot overlap the icon. Respect larger control sizes and approved designs. Use logical properties for RTL; if using a background image, mirror its horizontal position in RTL. Keep the whole trigger clickable.
+- Preserve native keyboard behavior, accessible labels, focus indication, disabled/error states, contrast in both themes, and a visible native arrow fallback in forced-colors mode. Do not apply single-select decoration to multi-select or listbox controls.
+- Centralize this treatment in the shared form primitive or form stylesheet, not page-specific patches. Review all single-select variants at desktop/mobile widths with long labels; verify the icon inset, vertical centering, text clearance, focus and opening behavior in a rendered browser. A successful build alone is not visual verification.
+
 ## 5. Verify the user journey
 
 - Run the relevant lint, typecheck, unit/integration tests, and production build.
