@@ -51,6 +51,14 @@ For a React web project, first check whether the interface can reuse or extend a
 - Preserve native keyboard behavior, accessible labels, focus indication, disabled/error states, contrast in both themes, and a visible native arrow fallback in forced-colors mode. Do not apply single-select decoration to multi-select or listbox controls.
 - Centralize this treatment in the shared form primitive or form stylesheet, not page-specific patches. Review all single-select variants at desktop/mobile widths with long labels; verify the icon inset, vertical centering, text clearance, focus and opening behavior in a rendered browser. A successful build alone is not visual verification.
 
+### Required application-shell sidebar behavior
+
+- Persistent desktop navigation must stay visible while route content scrolls. Do not allow a dashboard sidebar to stretch to the full document height or scroll away with a long page unless the approved design explicitly calls for it.
+- Centralize the behavior in the shared application shell, not individual routes. Prefer a sticky sidebar with `position: sticky; inset-block-start: 0; align-self: start; block-size: 100dvh; overflow-y: auto` (with a `100vh` fallback), or a viewport-height shell with independently scrolling content. Account for any persistent top header in the offset and available height. Avoid ancestor overflow rules that silently break sticky positioning.
+- Keep the main content flexible and prevent horizontal overflow (`min-inline-size: 0` on grid/flex children). Give a long sidebar its own scroll region so all navigation, account controls and footer actions remain reachable; do not clip them to force a fixed height. Do not create unnecessary nested scrollbars.
+- Preserve the approved responsive navigation pattern on narrow screens: use a normal-flow compact navigation or an accessible mobile drawer rather than a desktop-width pinned sidebar that obscures content. Respect focus, keyboard navigation and browser zoom.
+- Verify this behavior in a rendered browser using content at least two viewport heights tall, a short viewport, and a mobile viewport. Scroll the main content and confirm the desktop sidebar stays at its intended offset, the bottom controls remain reachable, and the page has no horizontal overflow. Test across representative routes, not just a short empty dashboard. A successful build alone does not verify scrolling behavior.
+
 ## 5. Verify the user journey
 
 - Run the relevant lint, typecheck, unit/integration tests, and production build.
