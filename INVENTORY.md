@@ -2,7 +2,7 @@
 
 This inventory describes **files actually shipped under `skills/`**, not every skill installed on a particular machine. It intentionally excludes user home directories, project workspaces, plugin caches, and private paths.
 
-**49 published skills**: 37 retained upstream skills in `skills/matt-pocock/<skill-name>/` and twelve original RezSat skills in `skills/rezsat/<skill-name>/`. The categories below help discover a workflow; category membership does not change its invocation name or prerequisites.
+**50 published skills**: 37 retained upstream skills in `skills/matt-pocock/<skill-name>/` and thirteen original RezSat skills in `skills/rezsat/<skill-name>/`. The categories below help discover a workflow; category membership does not change its invocation name or prerequisites.
 
 ## Curated language and framework quality (RezSat originals)
 
@@ -17,10 +17,11 @@ These are **original distilled instructions**, not republished community skills.
 
 ## Frontend workflows (RezSat originals)
 
+- `product-design` — cross-platform product-design judgement: proportional interaction friction, reference-driven visual direction, design-system foundations, and rendered UI review
 - `frontend-engineering` — frontend entry point that discovers project conventions, selects focused skills, and checks Layro before reusable React UI work
 - `layro-ui` — Layro MCP/CLI discovery, access verification, component inspection, safe installation, integration, and UI verification
 
-These skills are React-web-specific where Layro is involved. They do not apply to native desktop or non-React projects. See [the frontend engineering skill](skills/rezsat/frontend-engineering/SKILL.md) and [the Layro skill](skills/rezsat/layro-ui/SKILL.md).
+The product-design skill applies across platforms. The frontend-engineering and Layro workflows are React-web-specific where Layro is involved. They do not apply to native desktop or non-React projects. See [the product design skill](skills/rezsat/product-design/SKILL.md), [the frontend engineering skill](skills/rezsat/frontend-engineering/SKILL.md) and [the Layro skill](skills/rezsat/layro-ui/SKILL.md).
 
 ## Engineering execution and native desktop (RezSat originals)
 
