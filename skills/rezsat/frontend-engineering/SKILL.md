@@ -20,12 +20,17 @@ Load only the applicable skills from this collection:
 - `typescript-quality` for TypeScript and TSX contracts.
 - `react-quality` for React components, hooks, state, effects, accessibility, and rendering behavior.
 - `nextjs-quality` for Next.js routing, server/client boundaries, caching, and mutations.
+- `product-design` for product-specific UX decisions, interaction design, visual direction, and reference-driven design. Load this before making user-facing design decisions.
 - `layro-ui` when a React web UI could benefit from reusable catalog components.
 - `engineering-delivery` for substantial features, fixes, or refactors; use `tdd` and `code-review` where their focused workflows apply.
 
 Do not load unrelated language or platform skills. Layro is for React web UI, not a default for native desktop or non-React projects.
 
-## 3. Check Layro before implementing reusable UI
+## 3. Establish product design before implementation
+
+Load `product-design` before designing or changing user-facing UI. Apply it to the actual product and user journey, preserve existing product conventions, and establish or infer the visual direction before choosing components. For a substantial new product or redesign, research a small number of relevant real products and extract principles rather than copying templates. For small isolated fixes, apply the principles proportionally.
+
+## 4. Check Layro before implementing reusable UI
 
 For a React web project, first check whether the interface can reuse or extend an existing local component. If a meaningful reusable candidate remains and the design would benefit from a catalog component, invoke `layro-ui` before writing that UI. Skip trivial or bespoke elements where local implementation is a better fit.
 
@@ -35,7 +40,7 @@ For a React web project, first check whether the interface can reuse or extend a
 - If the user must approve authentication or the environment prevents setup, ask for the required action and state the blocker. Do not claim that Layro is connected when it is not.
 - If no suitable component exists, proceed with the project's existing design system and implement it locally. Do not delay unrelated backend or setup work while looking for a component.
 
-## 4. Build the actual product UI
+## 5. Build the actual product UI
 
 - Establish or follow the product's visual language: hierarchy, typography, spacing, color, surfaces, density, and interaction patterns. Treat an approved design as the source of truth, not the registry preview. Adapt catalog components to it rather than letting the catalog determine the design.
 - Prefer small, cohesive components and explicit state. Keep server data, URL state, shared state, and transient UI state distinct.
@@ -59,7 +64,7 @@ For a React web project, first check whether the interface can reuse or extend a
 - Preserve the approved responsive navigation pattern on narrow screens: use a normal-flow compact navigation or an accessible mobile drawer rather than a desktop-width pinned sidebar that obscures content. Respect focus, keyboard navigation and browser zoom.
 - Verify this behavior in a rendered browser using content at least two viewport heights tall, a short viewport, and a mobile viewport. Scroll the main content and confirm the desktop sidebar stays at its intended offset, the bottom controls remain reachable, and the page has no horizontal overflow. Test across representative routes, not just a short empty dashboard. A successful build alone does not verify scrolling behavior.
 
-## 5. Verify the user journey
+## 6. Verify the user journey
 
 - Run the relevant lint, typecheck, unit/integration tests, and production build.
 - Exercise the important user path at realistic viewport sizes, including loading, empty, error, and success states.
