@@ -44,13 +44,19 @@ npx skills add RezSat/agent-skills --skill capsule-workflow
 
 The README alone does not configure other projects automatically: the receiving coding agent must load this skill or have an equivalent pointer in that project's `AGENTS.md`.
 
-## Frontend engineering and Layro
+## Product design and frontend engineering
+
+For any user-facing interface, use the [product-design skill](skills/rezsat/product-design/SKILL.md) to make deliberate UX decisions, establish a product-specific visual language, learn from relevant real-world references, and review rendered UI. It explicitly avoids generic SaaS defaults, disproportionate destructive-action friction, raw unstyled controls, and decorative color palettes. It applies across web and native platforms.
+
+```sh
+npx skills add RezSat/agent-skills --skill product-design
+```
 
 For React and Next.js web projects, use the [frontend-engineering skill](skills/rezsat/frontend-engineering/SKILL.md) as the entry point. It inspects the project first, selects the relevant TypeScript/React/Next.js quality skills, and checks Layro before implementing reusable UI.
 
 The [layro-ui skill](skills/rezsat/layro-ui/SKILL.md) requires the coding agent to verify working Layro MCP access, configure and authenticate it when possible, search the catalog, inspect source/dependencies/licence, install suitable components, and verify the integration. Layro is a React component marketplace. Reuse local components first, preserve the product's visual identity, control dependency cost, record component provenance, and inspect rendered screenshots alongside behavioral tests. It is not a default for native desktop or non-React projects, and it must never be forced when no component fits. User/global MCP setup, machine-level installation and new authentication require explicit approval.
 
-Install both skills in a new frontend project:
+Install the frontend skills in a new React project (and product-design for every UI project):
 
 ```sh
 npx skills add RezSat/agent-skills --skill frontend-engineering
